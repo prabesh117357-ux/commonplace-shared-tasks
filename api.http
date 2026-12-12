@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+@taskId = replace-with-a-task-id
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Plan the group study session",
+  "description": "Find a time that works for everyone.",
+  "dueDate": "2026-12-20T12:00:00.000Z"
+}
+
+### Read all tasks
+GET {{baseUrl}}/api/tasks
+
+### Filter tasks by completion
+GET {{baseUrl}}/api/tasks?completed=false
+
+### Read one task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update one task (PATCH)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Replace task fields (PUT)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Plan the group study session",
+  "description": "Room 204, bring the reading notes.",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T12:00:00.000Z"
+}
+
+### Delete one task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
